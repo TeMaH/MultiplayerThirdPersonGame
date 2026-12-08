@@ -1,4 +1,5 @@
 using Blocks.Gameplay.Core;
+using Blocks.Gameplay.Shooter;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -25,6 +26,13 @@ namespace Game.Bots
         private CorePlayerState m_PlayerState;
         private bool m_WasActive;
         private string m_Status = "Starting";
+        private IBotBehaviour m_Behaviour;
+        private BotPerception m_Perception;
+        private BotInput m_Input;
+        private readonly BotContext m_Context = new BotContext();
+        private AimController m_AimController;
+        private WeaponController m_WeaponController;
+        private GUIStyle m_OverlayStyle;
 
         #endregion
 
@@ -32,6 +40,7 @@ namespace Game.Bots
 
         private void OnDestroy()
         {
+            m_Input?.ReleaseAll();
             if (Instance == this)
             {
                 Instance = null;
@@ -53,6 +62,26 @@ namespace Game.Bots
             UpdatePlayer();
         }
 
+        private void OnGUI()
+        {
+            if (!m_IsInitialized || !m_Settings.ShowOverlay)
+            {
+                return;
+            }
+
+            if (m_OverlayStyle == null)
+            {
+                m_OverlayStyle = new GUIStyle(GUI.skin.label) { fontSize = 16 };
+                m_OverlayStyle.normal.textColor = Color.yellow;
+            }
+
+            string behaviourState = m_Behaviour != null ? m_Behaviour.DebugState : "-";
+            GUI.Label(
+                new Rect(10f, 10f, 1200f, 24f),
+                $"[BOT] {m_Options.Profile} | {m_Status} | {behaviourState} | aim {m_Context.IsAiming} | targets {m_Context.Targets.Count}",
+                m_OverlayStyle);
+        }
+
         #endregion
 
         #region Public Methods
@@ -63,6 +92,14 @@ namespace Game.Bots
             m_Options = options;
             m_Settings = settings;
             Instance = this;
+
+            int seed = settings.RandomSeed != 0 ? settings.RandomSeed : System.Environment.TickCount;
+            m_Context.Random = new System.Random(seed);
+            m_Behaviour = BotBehaviourFactory.Create(options.Profile);
+            m_Perception = new BotPerception();
+            m_Input = new BotInput(settings);
+            Debug.Log($"[Bot] Behaviour {m_Behaviour.Name}, seed {seed}.");
+
             m_IsInitialized = true;
         }
 
@@ -100,6 +137,7 @@ namespace Game.Bots
                 m_WasConnected = false;
                 m_PlayerObject = null;
                 m_PlayerState = null;
+                m_Input.ReleaseAll();
                 Debug.Log("[Bot] Disconnected. Will reconnect.");
             }
 
@@ -153,6 +191,10 @@ namespace Game.Bots
                 m_PlayerObject = playerObject;
                 m_PlayerState = playerObject.GetComponent<CorePlayerState>();
                 m_WasActive = false;
+                m_AimController = playerObject.GetComponentInChildren<AimController>();
+                m_WeaponController = playerObject.GetComponentInChildren<WeaponController>();
+                m_Behaviour.Reset();
+                m_Perception.Reset();
                 Debug.Log($"[Bot] Player spawned: {playerObject.name}.");
             }
 
@@ -160,10 +202,51 @@ namespace Game.Bots
             if (isActive != m_WasActive)
             {
                 Debug.Log(isActive ? "[Bot] Player is active." : "[Bot] Player eliminated, waiting for respawn.");
+                if (isActive)
+                {
+                    m_Behaviour.Reset();
+                }
+                else
+                {
+                    m_Input.ReleaseAll();
+                }
+
                 m_WasActive = isActive;
             }
 
             m_Status = isActive ? "Playing" : "Dead";
+            if (!isActive)
+            {
+                // Keep the channels quiet every frame: the real input handler may write to them too.
+                m_Input.ReleaseAll();
+                return;
+            }
+
+            if (!GameManager.IsGameplayInputAllowed)
+            {
+                m_Input.ReleaseAll();
+                m_Status = "Menu open";
+                return;
+            }
+
+            Camera camera = Camera.main;
+            if (camera == null)
+            {
+                m_Status = "No camera";
+                return;
+            }
+
+            m_Context.Time = Time.time;
+            m_Context.DeltaTime = Time.deltaTime;
+            m_Context.SelfPosition = m_PlayerState.transform.position;
+            m_Context.CameraPosition = camera.transform.position;
+            m_Context.CameraForward = camera.transform.forward;
+            m_Context.CanShoot = m_AimController != null && m_WeaponController != null;
+            m_Context.IsAiming = m_AimController != null && m_AimController.IsAiming;
+            m_Perception.Fill(m_Context, m_PlayerState, m_Input.LastMoveDirection, m_Settings);
+
+            BotCommand command = m_Behaviour.Tick(m_Context, m_Settings);
+            m_Input.Apply(command, m_Context);
         }
 
         #endregion
