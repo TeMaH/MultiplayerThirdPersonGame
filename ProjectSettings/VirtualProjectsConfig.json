@@ -1,4 +1,11 @@
 {
-  "PlayerTags": [],
+  "PlayerTags": [
+    "Bot",
+    "Bot_Idle",
+    "Bot_Strafe",
+    "Bot_Wander",
+    "Bot_Duel",
+    "AutoHost"
+  ],
   "version": "6000.6.12f1"
 }
