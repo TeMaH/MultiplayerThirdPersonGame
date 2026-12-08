@@ -13,7 +13,8 @@ namespace Game.Bots
                 case BotProfile.Idle: return new IdleBehaviour();
                 case BotProfile.Strafe: return new StrafeBehaviour();
                 case BotProfile.Wander: return new WanderBehaviour();
-                default: return new WanderBehaviour(); // Duel is added in task 3.1
+                case BotProfile.Duel:
+                default: return new DuelBehaviour();
             }
         }
 
