@@ -2,6 +2,10 @@
 
 Ветка: `feature/bot-mvp` (создана от `development`).
 
+> Для выполнения по частям в отдельных сессиях используй `Docs/BotMVP/README.md`: там этот план
+> нарезан на 9 самодостаточных частей. Части собраны из этого файла; если правишь план, правь здесь
+> и пересобирай части.
+
 Документ написан для исполнителя: другой модели или разработчика, который не видел обсуждения.
 Все пути, GUID и имена API ниже проверены по коду репозитория. Ничего не ищи заново и не придумывай,
 если план даёт готовое значение. Если что-то в репозитории расходится с планом, остановись и сообщи человеку.
@@ -290,7 +294,7 @@ API: `GameEvent.Raise()`, `GameEvent<T>.Raise(T value)`. `Vector2Event : GameEve
 | 6 | `Assets/_Game/Resources/BotSettings.asset` | `6a5efba5df5e480b9d4c5ca7079aa76b` | 1.5 |
 | 7 | `Assets/_Game/Scripts/Runtime/Bots/BotBootstrap.cs` | `608049874ca942b88de668a8cfea1a9e` | 1.6 |
 | 8 | `Assets/_Game/Scripts/Runtime/Bots/AutoHostStarter.cs` | `c985bcae82a148d1a7c36422f0c81142` | 1.6 |
-| 9 | `Assets/_Game/Scripts/Runtime/Bots/BotRunner.cs` | `2704014cabe54e51bcdf7c5a25e09439` | 1.7, 2.6, 3.2 |
+| 9 | `Assets/_Game/Scripts/Runtime/Bots/BotRunner.cs` | `2704014cabe54e51bcdf7c5a25e09439` | 1.7, 2.6 |
 | 10 | `Assets/_Game/Tests/EditMode/Bots/` (папка) | `1588ce611fd54855b0c5d0fdb5be0507` | 1.3 |
 | 11 | `Assets/_Game/Tests/EditMode/Bots/BotLaunchOptionsTests.cs` | `689756c12cb84c7b95c47dd9d735121c` | 1.3 |
 | 12 | `Assets/_Game/Scripts/Runtime/Bots/BotMath.cs` | `885a9d0588ad4d4a9cd276bbc086e968` | 2.1 |
