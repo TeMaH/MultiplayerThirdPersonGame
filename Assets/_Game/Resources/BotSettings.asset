@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b026ea36334df9bcf5c38bdd2f8c3c, type: 3}
+  m_Name: BotSettings
+  m_EditorClassIdentifier: 
+  onMoveInput: {fileID: 11400000, guid: a9096ef1199d14af0bd27800ad2e3ebf, type: 2}
+  onLookInput: {fileID: 11400000, guid: 8af931367978e4bc9bae53b88856ff5b, type: 2}
+  onJumpPressed: {fileID: 11400000, guid: 84375de8d548d4a43a42608cffd89549, type: 2}
+  onJumpReleased: {fileID: 11400000, guid: 4c295680fb10f4080ae6688f6a96a009, type: 2}
+  onSprintStateChanged: {fileID: 11400000, guid: c3ec94fe2e7dd47aaadddb5e98e7c375, type: 2}
+  onPrimaryActionPressed: {fileID: 11400000, guid: f48adbe17161042ef8cf65a5a455594a, type: 2}
+  onPrimaryActionReleased: {fileID: 11400000, guid: a670f0da4a4d64cea91ff13081e68da8, type: 2}
+  onSecondaryActionPressed: {fileID: 11400000, guid: 7980b19c34cba49e0ab89edafbc46cce, type: 2}
+  onReloadPressed: {fileID: 11400000, guid: 3e0323886fd3a48e69c7c781f9c35b41, type: 2}
+  defaultProfile: 3
+  randomSeed: 0
+  showOverlay: 1
+  connectRetryInterval: 3
+  connectTimeout: 10
+  maxTurnSpeed: 360
+  lookGain: 0.35
+  lookDeadZone: 0.5
+  invertLookX: 0
+  invertLookY: 0
+  targetScanInterval: 0.25
+  aimPointHeight: 1.2
+  eyeHeight: 1.6
+  obstacleCheckDistance: 1.5
+  stuckCheckInterval: 1
+  stuckMinDistance: 0.3
+  strafeIntervalMin: 1
+  strafeIntervalMax: 2
+  jumpChancePerSecond: 0.15
+  jumpHoldTime: 0.2
+  wanderTurnIntervalMin: 2
+  wanderTurnIntervalMax: 4
+  reactionTime: 0.25
+  maxEngageDistance: 40
+  preferredDistanceMin: 6
+  preferredDistanceMax: 15
+  loseTargetTime: 2
+  aimErrorDegrees: 1.5
+  aimErrorResampleInterval: 0.5
+  fireAngleThreshold: 3
+  aimSettleTime: 0.2
+  aimToggleCooldown: 0.4
+  burstDuration: 0.6
+  burstPause: 0.35
